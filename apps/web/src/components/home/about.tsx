@@ -1,7 +1,5 @@
 import { ArrowUpRight } from 'lucide-react';
-
-// TODO: Replace this placeholder with the real resume URL when available.
-const RESUME_URL = '#resume';
+import { Link } from 'react-router';
 
 export function About() {
 	return (
@@ -21,12 +19,9 @@ export function About() {
 					over vibes, and honest tradeoffs over silver bullets. If a pattern here
 					hasn&apos;t survived a real incident, it isn&apos;t in the guide.
 				</p>
-				<a className="button primary" href={RESUME_URL}>
-					View my resume <ArrowUpRight size={17} />
-				</a>
-				<p className="about-note">
-					The resume link is a placeholder — update it with your CV URL when ready.
-				</p>
+				<Link className="button primary" to="/profile">
+					View my profile <ArrowUpRight size={17} />
+				</Link>
 			</div>
 		</section>
 	);

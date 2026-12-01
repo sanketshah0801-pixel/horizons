@@ -105,7 +105,3 @@ export const tracks: Track[] = [
 		],
 	},
 ];
-
-export const allTopics = tracks.flatMap(track =>
-	track.topics.map(topic => ({ track, topic })),
-);
