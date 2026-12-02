@@ -8,20 +8,11 @@
 import { createRequestHandler } from '@react-router/express';
 import express from 'express';
 import { createRealtimeServer } from '@/lib/realtime.server';
-import { siteOrigin } from '@/lib/site-origin.server';
 import { realtime as realtimeDefinition } from '@/realtime/handler.server';
 
 export const app = express();
 
 app.disable('x-powered-by');
-app.use((request, response, next) => {
-	const origin = siteOrigin(new Request(`http://${request.get('host') ?? 'localhost'}/`));
-	response.setHeader(
-		'Link',
-		`<${origin}/sitemap.xml>; rel="sitemap"; type="application/xml", <${origin}/llms.txt>; rel="describedby"; type="text/plain"`,
-	);
-	next();
-});
 app.use(
 	createRequestHandler({
 		build: () => import('virtual:react-router/server-build'),
