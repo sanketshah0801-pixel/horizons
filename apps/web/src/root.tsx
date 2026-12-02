@@ -1,5 +1,4 @@
 import {
-	data,
 	isRouteErrorResponse,
 	Links,
 	Meta,
@@ -30,28 +29,13 @@ export const links: Route.LinksFunction = () => [
 ];
 
 /**
- * Publishes the site's public origin, which `seo()` reads to build canonical and
- * `og:url` tags, and advertises the sitemap to crawlers that read response
- * headers rather than HTML.
- *
- * A `meta` export can only reach server data through `matches`, and the `headers`
- * export cannot see loader data at all, so both have to travel this way.
+ * Publishes the site's public origin, which `seo()` reads to build canonical
+ * and `og:url` tags.
  */
 export function loader({ request }: Route.LoaderArgs) {
 	const origin = siteOrigin(request);
 
-	return data(
-		{ origin },
-		{ headers: { Link: `<${origin}/sitemap.xml>; rel="sitemap"; type="application/xml", <${origin}/llms.txt>; rel="describedby"; type="text/plain"` } },
-	);
-}
-
-/**
- * A page route that exports `headers` replaces this one, so merge `parentHeaders`
- * there rather than returning only that route's own headers.
- */
-export function headers({ loaderHeaders }: Route.HeadersArgs) {
-	return loaderHeaders;
+	return { origin };
 }
 
 export function Layout({ children }: { children: React.ReactNode }) {
@@ -77,6 +61,10 @@ export function Layout({ children }: { children: React.ReactNode }) {
 
 export default function App() {
 	return <><SiteHeader/><Outlet/><SiteFooter/></>;
+}
+
+export function HydrateFallback() {
+	return <main aria-busy="true">Loading page...</main>;
 }
 
 export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {

@@ -69,15 +69,19 @@ export default defineConfig({
 		allowedHosts: ['.app-preview.com', '.app-preview.io'],
 	},
 	// server.ts imports the server build for its Express app and realtime server, so that module is the SSR entry.
-	environments: {
-		ssr: {
-			build: {
-				rollupOptions: {
-					input: 'server/app.ts',
+	...(process.env.HOSTINGER_STATIC === '1'
+		? {}
+		: {
+			environments: {
+				ssr: {
+					build: {
+						rollupOptions: {
+							input: 'server/app.ts',
+						},
+					},
 				},
 			},
-		},
-	},
+		}),
 	// A package first bundled mid-session runs with a second copy of React until the reload ("Invalid hook call", "removeChild").
 	optimizeDeps: {
 		entries: ['src/components/**/*.tsx'],
