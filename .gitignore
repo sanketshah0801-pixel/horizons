@@ -19,4 +19,4 @@ playwright-report/
 test-results/
 coverage/
 *.log
-.vscode/settings.json
+.vscode/
