@@ -2,13 +2,14 @@ import type { Route } from './+types/sitemap.xml';
 import { siteOrigin } from '@/lib/site-origin.server';
 import { lessons } from '@/data/curriculum';
 import { tracks } from '@/data/tracks';
+import { insights } from '@/data/insights';
 
 type SitemapEntry = {
 	path: string;
 	lastmod?: string;
 };
 
-const STATIC_PATHS = ['/', '/tracks'];
+const STATIC_PATHS = ['/', '/tracks', '/insights'];
 
 function escapeXml(value: string): string {
 	return value
@@ -49,7 +50,8 @@ async function getDynamicEntries(): Promise<SitemapEntry[]> {
 	const topicEntries = tracks.flatMap(track =>
 		track.topics.map(topic => ({ path: `/tracks/${track.slug}/${topic.slug}` })),
 	);
-	return [...lessonEntries, ...topicEntries];
+	const insightEntries = insights.map(insight => ({ path: `/insights/${insight.slug}`, lastmod: insight.publishedAt }));
+	return [...lessonEntries, ...topicEntries, ...insightEntries];
 }
 
 export async function loader({ request }: Route.LoaderArgs) {

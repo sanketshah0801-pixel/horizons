@@ -1,11 +1,12 @@
 import type { Route } from './+types/home';
 import { seo } from '@/lib/seo';
 import { coverImage } from '@/data/curriculum';
-import { Hero } from '@/components/home/hero';
 import { Curriculum } from '@/components/home/curriculum';
 import { Approach } from '@/components/home/approach';
 import { ReusableAssets } from '@/components/home/reusable-assets';
 import { About } from '@/components/home/about';
 import { TracksTeaser } from '@/components/home/tracks-teaser';
-export function meta({ matches, location }: Route.MetaArgs) { return seo({ matches, location }, { title: 'LLM Fieldwork — From prototype to production', description: 'Learn to design, build, govern, and scale production-ready LLM systems through focused lessons, architecture exercises, and practical knowledge checks.', image: coverImage, jsonLd: [{ '@context': 'https://schema.org', '@type': 'WebSite', name: 'LLM Fieldwork' }, { '@context': 'https://schema.org', '@type': 'Organization', name: 'LLM Fieldwork' }] }); }
-export default function HomePage() { return <main><Hero/><Curriculum/><TracksTeaser/><Approach/><ReusableAssets/><About/></main>; }
+import { InsightsHome } from '@/components/insights/insights-home';
+import { insights } from '@/data/insights';
+export function meta({ matches, location }: Route.MetaArgs) { return seo({ matches, location }, { title: 'LLM / Fieldwork — Practical intelligence for production AI', description: 'Practical fieldnotes for developers and leaders building, evaluating, and operating production-ready LLM systems.', image: coverImage, jsonLd: [{ '@context': 'https://schema.org', '@type': 'WebSite', name: 'LLM / Fieldwork', url: 'https://llmpro.io', potentialAction: { '@type': 'SearchAction', target: 'https://llmpro.io/insights?q={search_term_string}', 'query-input': 'required name=search_term_string' } }, { '@context': 'https://schema.org', '@type': 'Organization', name: 'LLM / Fieldwork' }, { '@context': 'https://schema.org', '@type': 'Blog', name: 'LLM / Fieldwork fieldnotes', blogPost: insights.map(insight => ({ '@type': 'BlogPosting', headline: insight.title, url: `https://llmpro.io/insights/${insight.slug}` })) }] }); }
+export default function HomePage() { return <main><InsightsHome/><Curriculum/><TracksTeaser/><Approach/><ReusableAssets/><About/></main>; }

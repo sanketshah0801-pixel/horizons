@@ -1,3 +1,11 @@
 import { Braces, ArrowUpRight } from 'lucide-react';
 import { Link } from 'react-router';
-export function SiteFooter() { return <footer className="site-footer"><div className="footer-top"><div><Link to="/" className="brand">LLM PRO</Link><p>A field guide for the systems you’ll actually ship.</p></div><a href="/#curriculum">Explore the learning path <ArrowUpRight size={16}/></a><Link to="/tracks" style={{marginLeft:'8px'}}>Suggested tracks <ArrowUpRight size={16}/></Link><Link to="/profile" style={{marginLeft:'8px'}}>View my profile <ArrowUpRight size={16}/></Link></div><div className="footer-bottom"><span>© 2026 LLM / Fieldwork</span><span>Independent learning. Practical by design.</span><a href="/#approach">Our approach</a></div></footer>; }
+export function SiteFooter() {
+	return <footer className="site-footer">
+		<div className="footer-top">
+			<div><Link to="/" className="brand"><Braces size={23} strokeWidth={1.8}/><span>LLM<span className="brand-light"> / FIELDWORK</span></span></Link><p>Practical intelligence for the systems you’ll actually ship.</p></div>
+			<div className="footer-links"><Link to="/insights">Insights <ArrowUpRight size={15}/></Link><a href="/#curriculum">Learning path <ArrowUpRight size={15}/></a><Link to="/tracks">Topic tracks <ArrowUpRight size={15}/></Link><Link to="/profile">Your profile <ArrowUpRight size={15}/></Link></div>
+		</div>
+		<div className="footer-bottom"><span>© 2026 LLM / Fieldwork</span><span>Independent learning. Practical by design.</span><a href="/#approach">Our approach</a></div>
+	</footer>;
+}
