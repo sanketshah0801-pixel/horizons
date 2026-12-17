@@ -23,9 +23,9 @@ export function InsightsHome() {
 				<div className="hero-architecture" aria-label="Illustration of an AI system architecture">
 					<div className="architecture-top"><span><Braces size={15} /> SYSTEM / 01</span><span>IN PRODUCTION <i /></span></div>
 					<div className="architecture-flow">
-						<div className="architecture-node architecture-input"><span>01</span><strong>Context</strong><small>Trust &amp; data</small></div>
+						<div className="architecture-node architecture-input"><span>01</span><strong>Context</strong><small>Engineer &amp; remember</small></div>
 						<div className="architecture-link"><i /><i /><i /></div>
-						<div className="architecture-node architecture-model"><span>02</span><strong>Model</strong><small>Reason &amp; route</small><Sparkles size={16} /></div>
+						<div className="architecture-node architecture-model"><span>02</span><strong>Model</strong><small>Route &amp; recover</small><Sparkles size={16} /></div>
 						<div className="architecture-link"><i /><i /><i /></div>
 						<div className="architecture-node architecture-output"><span>03</span><strong>Outcome</strong><small>Measure &amp; learn</small></div>
 					</div>
