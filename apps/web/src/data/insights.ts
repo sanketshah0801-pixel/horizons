@@ -1,4 +1,4 @@
-export type InsightSection = {
+type InsightSection = {
 	id: string;
 	title: string;
 	paragraphs: string[];
