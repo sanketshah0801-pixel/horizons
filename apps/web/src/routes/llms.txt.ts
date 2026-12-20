@@ -6,9 +6,14 @@ import { insights } from '@/data/insights';
 
 export function loader({ request }: Route.LoaderArgs) {
 	const origin = siteOrigin(request);
-	const content = `# LLM / Fieldwork
+	const content = `# LLM Pro
 
 > Practical fieldnotes and a structured learning path for designing, building, governing, and scaling production LLM systems.
+
+## Site information
+- [About LLM Pro](${origin}/about): What this site covers and who it serves.
+- [Contact](${origin}/contact): Contact the site at support@llmpro.io.
+- [Terms of Use](${origin}/terms): General guidance for using this educational site.
 
 ## Insights
 ${insights.map(insight => `- [${insight.title}](${origin}/insights/${insight.slug}): ${insight.description}`).join('\n')}

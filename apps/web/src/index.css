@@ -161,6 +161,12 @@ body { background: var(--ed-bg); color: var(--ed-text); }
 .site-header .brand svg { color: var(--ed-blue); }
 .nav-insights { color: var(--ed-text); }
 .nav-start { border-color: var(--ed-line); color: var(--ed-text); border-radius: 999px; padding: 11px 16px; }
+.informational-page { max-width: 880px; min-height: 55vh; margin: auto; padding: clamp(54px, 8vw, 96px) 5% 110px; }
+.informational-page h1 { margin: 14px 0 22px; font-size: clamp(38px, 6vw, 64px); font-weight: 700; letter-spacing: -.06em; line-height: 1.08; }
+.informational-page h2 { margin: 36px 0 12px; font-size: 20px; font-weight: 700; }
+.informational-page p { max-width: 700px; margin: 14px 0; color: var(--ed-muted); font-size: 15px; line-height: 1.9; }
+.informational-page a { color: var(--ed-blue); text-decoration: underline; text-underline-offset: 3px; }
+.informational-page .eyebrow { color: var(--ed-muted); }
 .editorial-hero { position: relative; display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(370px, .88fr); align-items: center; gap: clamp(35px, 6vw, 96px); max-width: 1440px; min-height: 610px; margin: auto; padding: 88px 7% 99px; overflow: hidden; border-bottom: 1px solid var(--ed-line); background: var(--ed-bg); }
 .editorial-hero-copy { position: relative; z-index: 1; }
 .editorial-hero .eyebrow { display: flex; align-items: center; gap: 10px; color: var(--ed-muted); font-size: 10px; letter-spacing: 1.8px; }

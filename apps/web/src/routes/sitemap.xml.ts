@@ -9,7 +9,7 @@ type SitemapEntry = {
 	lastmod?: string;
 };
 
-const STATIC_PATHS = ['/', '/tracks', '/insights'];
+const STATIC_PATHS = ['/', '/about', '/contact', '/terms', '/tracks', '/insights'];
 
 function escapeXml(value: string): string {
 	return value

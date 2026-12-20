@@ -14,6 +14,15 @@ type Pages = {
   "/": {
     params: {};
   };
+  "/about": {
+    params: {};
+  };
+  "/contact": {
+    params: {};
+  };
+  "/terms": {
+    params: {};
+  };
   "/insights": {
     params: {};
   };
@@ -61,11 +70,23 @@ type Pages = {
 type RouteFiles = {
   "root.tsx": | {
     id: "root";
-    page: "/" | "/insights" | "/insights/:slug" | "/profile" | "/learn/:slug" | "/tracks" | "/tracks/:track/:topic" | "/llms.txt" | "/sitemap.xml" | "/robots.txt" | "/api/health" | "/api/*";
+    page: "/" | "/about" | "/contact" | "/terms" | "/insights" | "/insights/:slug" | "/profile" | "/learn/:slug" | "/tracks" | "/tracks/:track/:topic" | "/llms.txt" | "/sitemap.xml" | "/robots.txt" | "/api/health" | "/api/*";
   };
   "routes/home.tsx": | {
     id: "routes/home";
     page: | "/";
+  };
+  "routes/about.tsx": | {
+    id: "routes/about";
+    page: | "/about";
+  };
+  "routes/contact.tsx": | {
+    id: "routes/contact";
+    page: | "/contact";
+  };
+  "routes/terms.tsx": | {
+    id: "routes/terms";
+    page: | "/terms";
   };
   "routes/insights.tsx": | {
     id: "routes/insights";
@@ -116,6 +137,9 @@ type RouteFiles = {
 type RouteModules = {
   "root": typeof import("./src/root.tsx");
   "routes/home": typeof import("./src/routes/home.tsx");
+  "routes/about": typeof import("./src/routes/about.tsx");
+  "routes/contact": typeof import("./src/routes/contact.tsx");
+  "routes/terms": typeof import("./src/routes/terms.tsx");
   "routes/insights": typeof import("./src/routes/insights.tsx");
   "routes/insight-article": typeof import("./src/routes/insight-article.tsx");
   "routes/profile": typeof import("./src/routes/profile.tsx");
