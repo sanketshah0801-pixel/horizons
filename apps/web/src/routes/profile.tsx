@@ -1,5 +1,5 @@
 import type { Route } from './+types/profile';
-import { ArrowLeft, Mail, Phone, BriefcaseBusiness, GraduationCap, Globe2, Sparkles } from 'lucide-react';
+import { ArrowLeft, Mail, Phone, BriefcaseBusiness, GraduationCap, ClipboardList, BrainCircuit, Wrench, Award } from 'lucide-react';
 import { Link } from 'react-router';
 import { seo } from '@/lib/seo';
 
@@ -10,11 +10,13 @@ export function meta({ matches, location }: Route.MetaArgs) {
 	});
 }
 
-const strengths = [
-	'Customer-facing technical Program Leadership',
-	'Roadmaps, Milestones, Dependencies & RAID',
-	'GenAI, Agentic AI & AI-enabled SDLC',
-	'Cloud, Modernization & DevOps delivery',
+const domains = ['Automotive', 'Capital Markets', 'Retail Banking'];
+
+const profileStats = [
+	{ value: '20+', label: 'Years in technology' },
+	{ value: '3', label: 'Enterprise accounts led' },
+	{ value: '30+', label: 'Modules in transition' },
+	{ value: '70%', label: 'Reduction in manual monitoring effort' },
 ];
 
 const experience: Array<{
@@ -88,97 +90,141 @@ const experience: Array<{
 	},
 ];
 
-const keySkills = [
-	'Program Management',
-    'ART Management',
-    'Technology Transformation',
-    'Customer & Stakeholders Management',
-    'SAFe & Agile Delivery',
-    'Transitions & Steady-State IT Operations',
-    'Solutioning & Decision Making',
-    'ITSM & Service Delivery',
-    'Governance & Reporting',
-    'LLM Systems & AI Delivery',
-    'Claude, Co-Pilot, ChatGPT, GLM',
-	'GenAI & Agentic AI',
-	'AI-enabled SDLC',
-	'Model Context Protocol MCP',
-    'AI Tools : OpenCode, Roo Code',
-    'AI Skills: Prompt Engineering, SKILL.md',
-    'Playwright','ServiceNow','Jira','Confluence','Miro','Figma',
-    'Microservices & APIs', 'Automation & CI/CD',
-    'Application Modernization',
-	'Cloud & DevOps',
-
+const skillGroups = [
+	{
+		title: 'Program Leadership',
+		icon: ClipboardList,
+		skills: [
+			'Program Management',
+			'ART Management',
+			'Technology Transformation',
+			'Customer & Stakeholders Management',
+			'SAFe & Agile Delivery',
+			'Transitions & Steady-State IT Operations',
+			'Solutioning & Decision Making',
+			'ITSM & Service Delivery',
+			'Governance & Reporting',
+		],
+	},
+	{
+		title: 'AI & GenAI',
+		icon: BrainCircuit,
+		skills: [
+			'LLM Systems & AI Delivery',
+			'Claude, Co-Pilot, ChatGPT, GLM',
+			'GenAI & Agentic AI',
+			'AI-enabled SDLC',
+			'Model Context Protocol (MCP)',
+			'AI Tools: OpenCode, Roo Code',
+			'AI Skills: Prompt Engineering, SKILL.md',
+		],
+	},
+	{
+		title: 'Tools & Platforms',
+		icon: Wrench,
+		skills: [
+			'Playwright',
+			'ServiceNow',
+			'Jira',
+			'Confluence',
+			'Miro',
+			'Figma',
+			'Microservices & APIs',
+			'Automation & CI/CD',
+			'Application Modernization',
+			'Cloud & DevOps',
+		],
+	},
 ];
 
 export default function ProfilePage() {
 	return (
 		<main className="profile-page">
-			<Link className="profile-back" to="/#about">
-				<ArrowLeft size={16} /> Back to the guide
+			<Link className="profile-back" to="/">
+				<ArrowLeft size={16} /> Back to homepage
 			</Link>
 
 			<div className="profile-hero">
-				<div className="profile-identity">
-					<div className="profile-photo-wrap">
-						<img className="profile-photo" src="/myPicture.jpg" alt="Sanket Shah" />
-					</div>
-					<div>
-						<div className="eyebrow">EXECUTIVE PROFILE</div>
-						<h1>Sanket Shah</h1>
-						<p className="profile-title">Senior Technical Program Manager</p>
+				<div className="profile-hero-main">
+					<div className="profile-identity">
+						<div className="profile-photo-wrap">
+							<img className="profile-photo" src="/myPicture.jpg" alt="Sanket Shah" />
+						</div>
+						<div className="profile-heading">
+							<div className="eyebrow">EXECUTIVE PROFILE</div>
+							<h1>Sanket Shah</h1>
+							<p className="profile-title">Senior Technical Program Manager</p>
+						</div>
 					</div>
 				</div>
 				<div className="profile-contact">
-					<a href="mailto:sanket_shah@ymail.com"><Mail size={15} /> sanket_shah@ymail.com</a>
-					<a href="tel:+919967580009"><Phone size={15} /> +91 996 758 0009</a>
+					<div className="profile-contact-label">LET'S CONNECT</div>
+					<a className="profile-contact-primary" href="mailto:sanket_shah@ymail.com"><Mail size={16} /> sanket_shah@ymail.com</a>
+					<a href="tel:+919967580009"><Phone size={16} /> +91 996 758 0009</a>
 				</div>
 			</div>
 
+			<section className="profile-about" aria-labelledby="profile-about-heading">
+				<div className="profile-about-heading">
+					<h2 id="profile-about-heading">About Me</h2>
+					<span aria-hidden="true" />
+				</div>
+				<p className="profile-about-copy">
+					I’m a Senior Technical Program Manager with 20+ years of experience across <strong>AI transformation</strong>,
+					application modernization, cloud, DevOps and enterprise service operations. I turn customer requirements into
+					executable roadmaps, align distributed engineering teams, and lead delivery from discovery and transition
+					through steady-state support. My career spans technical program and service delivery leadership at T-Systems,
+					Infosys and NSE IT, alongside earlier hands-on Java, Hadoop and systems engineering experience.
+				</p>
+				<div className="profile-stats" aria-label="Career highlights">
+					{profileStats.map((stat) => (
+						<article key={stat.label}>
+							<strong>{stat.value}</strong>
+							<span>{stat.label}</span>
+						</article>
+					))}
+				</div>
+			</section>
+
+			<section className="profile-domains" aria-labelledby="profile-domains-heading">
+				<div className="profile-domains-heading">
+					<h2 id="profile-domains-heading">Domains</h2>
+					<span aria-hidden="true" />
+					<p>Industry experience</p>
+				</div>
+				<div className="profile-domains-grid">
+					{domains.map((domain, index) => (
+						<article key={domain}>
+							<span aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+							<h3>{domain}</h3>
+						</article>
+					))}
+				</div>
+			</section>
+
+			<section className="profile-skills" aria-labelledby="profile-skills-heading">
+				<div className="profile-skills-heading">
+					<h2 id="profile-skills-heading">Skills</h2>
+					<span aria-hidden="true" />
+					<p>Program leadership, delivery frameworks and AI tooling</p>
+				</div>
+				<div className="profile-skills-groups">
+					{skillGroups.map((group) => {
+						const Icon = group.icon;
+						return (
+							<article className="profile-skill-group" key={group.title}>
+								<h3><Icon size={20} aria-hidden="true" />{group.title}</h3>
+								<div className="profile-skill-pills">
+									{group.skills.map((skill) => <span key={skill}>{skill}</span>)}
+								</div>
+							</article>
+						);
+					})}
+				</div>
+			</section>
+
 			<div className="profile-layout">
-				<aside className="profile-sidebar">
-					<section className="profile-summary">
-						<div className="profile-section-label">ABOUT</div>
-						<p>
-							Senior technology leader with 20+ years across AI transformation,
-							application modernization, cloud, DevOps and enterprise service operations.
-						</p>
-						<p>
-							Experienced in converting customer requirements into executable roadmaps,
-							aligning global teams and delivering from discovery through steady-state support.
-						</p>
-					</section>
-
-					<section>
-						<div className="profile-section-label">CORE STRENGTHS</div>
-						<ul className="profile-strengths">
-							{strengths.map((strength) => <li key={strength}>{strength}</li>)}
-						</ul>
-					</section>
-
-					<section>
-						<div className="profile-section-label">INDUSTRIES</div>
-						<div className="profile-tags"><span>Automotive</span><span>Capital Markets</span><span>Retail Banking</span></div>
-					</section>
-
-					<section>
-						<div className="profile-section-label">LANGUAGES</div>
-						<p className="profile-meta"><Globe2 size={15} /> English · Gujarati · Hindi</p>
-					</section>
-				</aside>
-
 				<div className="profile-main">
-					<section className="profile-skills">
-						<div className="profile-section-heading">
-							<Sparkles size={18} />
-							<h2>Key skills</h2>
-						</div>
-						<div className="profile-skills-grid">
-							{keySkills.map((skill) => <span key={skill}>{skill}</span>)}
-						</div>
-					</section>
-
 					<section className="profile-experience">
 						<div className="profile-section-heading">
 							<BriefcaseBusiness size={18} />
@@ -208,18 +254,46 @@ export default function ProfilePage() {
 						</div>
 					</section>
 
-					<section className="profile-education">
-						<div className="profile-section-heading">
-							<GraduationCap size={19} />
-							<h2>Education</h2>
-						</div>
-						<div className="profile-education-grid">
-							<article><span>2011</span><h3>MBA / PGDM — International Business</h3><p>Indian Institute of Foreign Trade, Delhi</p></article>
-							<article><span>2006</span><h3>B.Tech / B.E. — Information Technology</h3><p>BVM College of Engineering, Vallabh Vidyanagar</p></article>
-						</div>
-					</section>
 				</div>
 			</div>
+
+			<section className="profile-education" aria-labelledby="profile-education-heading">
+				<div className="profile-education-heading">
+					<h2 id="profile-education-heading">Education &amp; Certifications</h2>
+					<span aria-hidden="true" />
+					<p>Academic background and credentials</p>
+				</div>
+				<div className="profile-education-panels">
+					<article className="profile-education-panel">
+						<h3><GraduationCap size={18} aria-hidden="true" />Education</h3>
+						<div className="profile-credential-list">
+							<div className="profile-credential">
+								<div>
+									<h4>MBA / PGDM — International Business</h4>
+									<p>Indian Institute of Foreign Trade, Delhi</p>
+								</div>
+								<time dateTime="2011">2011</time>
+							</div>
+							<div className="profile-credential">
+								<div>
+									<h4>B.Tech / B.E. — Information Technology</h4>
+									<p>BVM College of Engineering, Vallabh Vidyanagar</p>
+								</div>
+								<time dateTime="2006">2006</time>
+							</div>
+						</div>
+					</article>
+
+					<article className="profile-education-panel">
+						<h3><Award size={18} aria-hidden="true" />Certifications</h3>
+						<div className="profile-credential-list">
+							<div className="profile-credential">
+								<div><h4>SAFe POPM 6</h4></div>
+							</div>
+						</div>
+					</article>
+				</div>
+			</section>
 		</main>
 	);
 }
