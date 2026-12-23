@@ -82,7 +82,7 @@ export function ArticleView({ insight, origin }: { insight: Insight; origin: str
 			<div className="article-cover" aria-hidden="true">
 				<div className="article-cover-grid" />
 				<div className="article-cover-orbit" />
-				<div className="article-cover-copy"><span>LLM / FIELDWORK</span><strong>{insight.category}</strong><small>FIELDNOTE&nbsp; · &nbsp;{insight.publishedAt.slice(0, 4)}</small></div>
+				<div className="article-cover-copy"><span>TECHNOLOGY TO OUTCOMES</span><strong>{insight.category}</strong><small>FIELDNOTE&nbsp; · &nbsp;{insight.publishedAt.slice(0, 4)}</small></div>
 			</div>
 			<div className="article-layout">
 				<aside className="article-sidebar">

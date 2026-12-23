@@ -32,9 +32,9 @@ export function loader({ request }: Route.LoaderArgs) {
 
 export function meta({ matches, location }: Route.MetaArgs) {
 	return seo({ matches, location }, {
-		title: 'AI engineering insights — LLM / Fieldwork',
+		title: 'AI engineering insights — Technology to Outcomes',
 		description: 'Practical fieldnotes on LLM engineering, retrieval, agents, evaluation, security, and enterprise AI architecture.',
-		jsonLd: { '@context': 'https://schema.org', '@type': 'Blog', name: 'LLM / Fieldwork', description: 'Practical fieldnotes on production AI systems.' },
+		jsonLd: { '@context': 'https://schema.org', '@type': 'Blog', name: 'Technology to Outcomes', description: 'Practical fieldnotes on production AI systems.' },
 	});
 }
 
@@ -53,7 +53,7 @@ export default function InsightsIndex({ loaderData }: Route.ComponentProps) {
 	return (
 		<main className="insights-index">
 			<section className="insights-index-hero">
-				<div className="eyebrow"><span className="status-dot" /> THE LLM / FIELDWORK JOURNAL</div>
+				<div className="eyebrow"><span className="status-dot" /> THE TECHNOLOGY TO OUTCOMES JOURNAL</div>
 				<h1>Ideas for the<br /><span>work after the demo.</span></h1>
 				<p>Engineering notes, architecture patterns, and honest lessons from building with language models in the real world.</p>
 			</section>

@@ -9,7 +9,7 @@ export function About() {
 				<div className="eyebrow">WHO BUILT THIS FIELD GUIDE</div>
 				<h2>Practitioner-led.<br />Built from shipped systems.</h2>
 				<p>
-					LLM Fieldwork is written by an engineer who has taken LLM systems from
+					Technology to Outcomes is written by an engineer who has taken LLM systems from
 					prototype to production — through the messy parts: retrieval that misses,
 					agents that loop, evaluations that lie, and releases that almost shipped.
 					These lessons distill the decisions that actually kept systems standing.

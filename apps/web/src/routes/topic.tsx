@@ -15,7 +15,7 @@ export function loader({ params }: Route.LoaderArgs) {
 export function meta({ matches, location, loaderData }: Route.MetaArgs) {
 	if (!loaderData) {
 		return seo({ matches, location }, {
-			title: 'Topic not found — LLM Fieldwork',
+			title: 'Topic not found — Technology to Outcomes',
 			description: 'This topic is not available. Explore the suggested tracks to continue learning.',
 			noindex: true,
 		});
@@ -23,7 +23,7 @@ export function meta({ matches, location, loaderData }: Route.MetaArgs) {
 	const { track, topic } = loaderData;
 	return seo({ matches, location }, {
 		title: `${topic.title} — ${track.title}`,
-		description: `${topic.title}, part of the ${track.title} track on LLM Fieldwork. A practical learning path for production-ready LLM systems.`,
+		description: `${topic.title}, part of the ${track.title} track on Technology to Outcomes. A practical learning path for production-ready LLM systems.`,
 		image: coverImage,
 		type: 'article',
 	});

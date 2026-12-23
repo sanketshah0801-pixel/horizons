@@ -12,10 +12,10 @@ export function loader({ params, request }: Route.LoaderArgs) {
 
 export function meta({ matches, location, loaderData }: Route.MetaArgs) {
 	const insight = loaderData?.insight;
-	if (!insight) return seo({ matches, location }, { title: 'Fieldnote not found — LLM / Fieldwork', description: 'The requested fieldnote could not be found.' });
+	if (!insight) return seo({ matches, location }, { title: 'Fieldnote not found — Technology to Outcomes', description: 'The requested fieldnote could not be found.' });
 
 	return seo({ matches, location }, {
-		title: `${insight.title} — LLM / Fieldwork`,
+		title: `${insight.title} — Technology to Outcomes`,
 		description: insight.description,
 		type: 'article',
 		jsonLd: {
@@ -25,7 +25,7 @@ export function meta({ matches, location, loaderData }: Route.MetaArgs) {
 			description: insight.description,
 			datePublished: insight.publishedAt,
 			author: { '@type': 'Person', name: insight.author.name, jobTitle: insight.author.role },
-			publisher: { '@type': 'Organization', name: 'LLM / Fieldwork' },
+			publisher: { '@type': 'Organization', name: 'Technology to Outcomes' },
 			mainEntityOfPage: { '@type': 'WebPage', '@id': `${loaderData.origin}${location.pathname}` },
 			keywords: insight.tags.join(', '),
 		},
