@@ -14,9 +14,9 @@ const domains = ['Automotive', 'Capital Markets', 'Retail Banking'];
 
 const profileStats = [
 	{ value: '20+', label: 'Years in technology' },
-	{ value: '3', label: 'Enterprise accounts led' },
-	{ value: '30+', label: 'Modules in transition' },
-	{ value: '70%', label: 'Reduction in manual monitoring effort' },
+	{ value: '40', label: 'People in my current team' },
+	{ value: '30%', label: 'Faster Transitions' },
+	{ value: '€2M+', label: 'Enterprise Portfolio Leadership' },
 ];
 
 const experience: Array<{
@@ -37,26 +37,26 @@ const experience: Array<{
 			{
 				title: 'Service Delivery Manager | VW ELSA2GO',
 				period: 'Jul 2026 – Ongoing',
-				description: 'Managing application transition and transformation for globally distributed product teams across Core, Platform, UX and Feature functions.',
+				description: 'AI-Enabled Application Transition & Transformation of 4 Major teams (Core, Platform, UX & Feature) teams from VW Germany, and setting up of end-to-end processes to move to steady state operations. Managing head count of 40+ team members. Established AI-assisted engineering workflows using Copilot, Claude and agentic development environments across codebase discovery, reverse engineering, knowledge generation, testing, modernization and transition governance.',
 				metrics: ['30+ modules', 'EU market', '€2M portfolio', 'SAFe-Agile'],
 				impact: '30% reduction in transition duration; 50% faster application discovery; 70% reduction in documentation effort.',
 			},
 			{
 				title: 'Technical Program Manager | Mercedes-Benz R&D India',
 				period: 'Mar 2026 – Jul 2026',
-				description: 'Led delivery of an AI-powered monitoring solution using Playwright, ServiceNow and Claude models.',
+				description: 'Led delivery of an AI-powered automated monitoring solution using Playwright, ServiceNow and Claude models, improving incident visibility, reducing manual monitoring effort, and strengthening operational readiness. AI : Solution Architecture – Playwright Monitoring Solution using Claude LLM’s',
 				impact: '70% reduction in manual monitoring effort with significant cost savings.',
 			},
 			{
 				title: 'Technical Program Manager | VANTAGE',
 				period: 'Jan 2024 – Mar 2026',
-				description: 'Program-managed AI-led database migration and modernization initiatives with reusable SDLC execution patterns.',
+				description: 'Program-managed AI-led database migration and modernization initiatives that improved delivery consistency, accelerated enterprise adoption, and created reusable SDLC execution patterns.  GenAI-enabled database modernization architecture and delivery framework, AI Skill Dev Studio',
 				impact: 'Established an automated database modernization framework and a role-based AI skills repository.',
 			},
 			{
 				title: 'Service Delivery Manager | Log Bus',
 				period: 'Jan 2022 – Dec 2024',
-				description: 'Managed legacy Java Swing to cloud transition, DevOps adoption, knowledge transfer and support model redesign.',
+				description: 'Managed legacy Java-to-cloud transition as an end-to-end program, improving service continuity, knowledge retention and delivery predictability across distributed teams. Introduced work-package governance, DevOps adoption, KT structure, support model redesign and stakeholder communication to reduce transition risk and strengthen operational stability.',
 				impact: 'Managed end-to-end transition of Legacy Application to Steady State Operations.',
             },
 		],
@@ -67,7 +67,7 @@ const experience: Array<{
 		roles: [{
 			title: 'IT Project Manager',
 			period: 'Toyota Motor Europe · BMW · John Deere',
-			description: 'Led distributed delivery, scoping, estimation, SOW governance, modernization planning and customer communication across three enterprise accounts.',
+			description: 'Participate in scoping, planning, cost estimating of development projects, statement of work development and risk assessment,  defining goals and objectives, identifying and documenting client requirements,  resource requirements, project budget, project risks, and the translation of the client’s business requirements into specific deliverable',
 		}],
 	},
 	{
@@ -144,6 +144,14 @@ export default function ProfilePage() {
 				<ArrowLeft size={16} /> Back to homepage
 			</Link>
 
+			<div className="profile-heading">
+				<p className="profile-tagline">
+					<span>I turn complex technology</span>{' '}
+					<span className="profile-tagline-accent">transformations into measurable business outcomes.</span>
+				</p>
+				<p className="profile-title">Technical Program Manager | Service Delivery Manager (AI)</p>
+			</div>
+
 			<div className="profile-hero">
 				<div className="profile-hero-main">
 					<div className="profile-identity">
@@ -153,7 +161,6 @@ export default function ProfilePage() {
 						<div className="profile-heading">
 							<div className="eyebrow">EXECUTIVE PROFILE</div>
 							<h1>Sanket Shah</h1>
-							<p className="profile-title">Senior Technical Program Manager</p>
 						</div>
 					</div>
 				</div>
@@ -170,10 +177,10 @@ export default function ProfilePage() {
 					<span aria-hidden="true" />
 				</div>
 				<p className="profile-about-copy">
-					I’m a Senior Technical Program Manager with 20+ years of experience across <strong>AI transformation</strong>,
-					application modernization, cloud, DevOps and enterprise service operations. I turn customer requirements into
-					executable roadmaps, align distributed engineering teams, and lead delivery from discovery and transition
-					through steady-state support. My career spans technical program and service delivery leadership at T-Systems,
+					I’m a Technical Program Manager/Service Delivery Manager with 20+ years of experience across <strong>AI transformation,
+					application modernization, cloud, DevOps </strong> and enterprise service operations with end-to-end ownership of delivery, governance and customer satisfaction. 
+					I turn customer requirements into executable roadmaps, align distributed engineering teams, and lead delivery from discovery and transition through steady-state support. 
+					My career spans technical program and service delivery leadership at T-Systems,
 					Infosys and NSE IT, alongside earlier hands-on Java, Hadoop and systems engineering experience.
 				</p>
 				<div className="profile-stats" aria-label="Career highlights">
