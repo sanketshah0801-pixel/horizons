@@ -2,7 +2,7 @@ import { ArrowLeft, ArrowRight, Search, SlidersHorizontal } from 'lucide-react';
 import { Form, Link } from 'react-router';
 import type { Route } from './+types/insights';
 import { InsightCard } from '@/components/insights/insight-card';
-import { insightCategories, insights } from '@/data/insights';
+import { insightCategories, searchInsights } from '@/data/insights';
 import { seo } from '@/lib/seo';
 
 const PAGE_SIZE = 3;
@@ -12,11 +12,7 @@ export function loader({ request }: Route.LoaderArgs) {
 	const query = url.searchParams.get('q')?.trim() ?? '';
 	const category = url.searchParams.get('category')?.trim() ?? '';
 	const requestedPage = Number.parseInt(url.searchParams.get('page') ?? '1', 10);
-	const matching = insights.filter(insight => {
-		const matchesCategory = !category || insight.category.toLowerCase() === category.toLowerCase();
-		const searchable = `${insight.title} ${insight.description} ${insight.category} ${insight.tags.join(' ')}`.toLowerCase();
-		return matchesCategory && (!query || searchable.includes(query.toLowerCase()));
-	});
+	const matching = searchInsights(query).filter(insight => !category || insight.category.toLowerCase() === category.toLowerCase());
 	const pageCount = Math.max(1, Math.ceil(matching.length / PAGE_SIZE));
 	const page = Number.isFinite(requestedPage) ? Math.min(Math.max(1, requestedPage), pageCount) : 1;
 

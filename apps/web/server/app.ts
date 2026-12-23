@@ -9,6 +9,7 @@ import { createRequestHandler } from '@react-router/express';
 import express from 'express';
 import { createRealtimeServer } from '@/lib/realtime.server';
 import { realtime as realtimeDefinition } from '@/realtime/handler.server';
+import { registerMcpRoutes } from './mcp';
 
 export const app = express();
 
@@ -52,6 +53,7 @@ app.get('/', (request, response, next) => {
 		.type('text/markdown')
 		.send(homepageMarkdown);
 });
+registerMcpRoutes(app);
 app.use(
 	createRequestHandler({
 		build: () => import('virtual:react-router/server-build'),

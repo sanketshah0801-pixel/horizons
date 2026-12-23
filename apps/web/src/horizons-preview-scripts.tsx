@@ -85,7 +85,9 @@ export function HorizonsPreviewScripts() {
 
 			if (hasWebMcp()) {
 				Object.values(webMcpModules).forEach((load) => {
-					load().then(({ registerWebMcpTools }) => registerWebMcpTools()).catch(() => undefined);
+					load().then(({ registerWebMcpTools }) => registerWebMcpTools()).catch(error => {
+						console.error('Failed to register WebMCP tools:', error);
+					});
 				});
 			}
 		}

@@ -299,3 +299,12 @@ export const insights: Insight[] = [
 export function getInsight(slug: string | undefined): Insight | undefined {
 	return insights.find(insight => insight.slug === slug);
 }
+
+export function searchInsights(query: string): Insight[] {
+	const normalizedQuery = query.trim().toLowerCase();
+
+	return insights.filter(insight => {
+		const searchable = `${insight.title} ${insight.description} ${insight.category} ${insight.tags.join(' ')}`.toLowerCase();
+		return !normalizedQuery || searchable.includes(normalizedQuery);
+	});
+}
